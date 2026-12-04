@@ -21,21 +21,21 @@ export const signUpUser = async (req, res) => {
       });
     }
 
-    const hashedPassword = await bcrypt.hash(validatedData.password, 6);
+    const hashedPassword = await bcrypt.hash(validatedData.password, 10);
 
     const user = await prisma.User.create({
       data: { 
         email: validatedData.email, 
         username: validatedData.username, 
         password: hashedPassword, 
-        role: validatedData.role,
+        role: 'RESPONDER',
         updatedAt: new Date()
       }
     });
 
     res.status(201).json({
       message: "User created successfully!", 
-      user
+      user : { userId: user.userId, email: user.email, username: user.username, role: user.role}
     });
   } catch (error) {
     if(error instanceof z.ZodError) {
@@ -59,8 +59,8 @@ export const loginUser = async (req, res) => {
     });
 
     if(!existingUser){
-      return res.status(404).json({
-        message: "User not found."
+      return res.status(401).json({
+        message: "Invalid username or password"
       });
     }
     const matchedPassword = await bcrypt.compare(password, existingUser.password);
@@ -69,11 +69,9 @@ export const loginUser = async (req, res) => {
       const accessToken = jwt.sign({
         userId: existingUser.userId,
         role: existingUser.role
-      }, process.env.JWT_SECRET)
-
-
-      console.log(existingUser.userId);
-      console.log(existingUser.role);
+      }, process.env.JWT_SECRET,
+      { expiresIn :  '1d'}
+    )
       
       return res.status(200).json({
         message: "Login successful",
@@ -84,8 +82,8 @@ export const loginUser = async (req, res) => {
         }
       });
     } else{
-      return res.status(400).json({
-        message: "Error! Passwords do not match."
+      return res.status(401).json({
+        message: "Invalid username or password"
       });
     }
   } catch(error){

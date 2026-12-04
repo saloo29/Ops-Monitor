@@ -10,5 +10,5 @@ export const signUpSchema = z.object({
     .max(8, "Username cannot be longer that 8 charaters"),
   password:  z.string()
     .min(8, "Password to weak! Use atleast 8 charaters"),
-  role: z.enum(["USER", "ADMIN"])
+  role: z.enum(["RESPONDER", "ADMIN"])
 })

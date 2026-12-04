@@ -3,9 +3,10 @@ import { generateIncidentCode } from '../src/utils/generateIncidentCode.js';
 import { seededIncidentsData  } from './data/incidents.js';
 import { teamsData } from './data/teams.js';
 import { usersData } from "./data/users.js";
+import bcrypt from 'bcrypt';
 
 const prisma = new PrismaClient();
-
+const hashed = await bcrypt.hash(seedPassword, 10)
 
 async function main() {
   console.log("Starting seed...");
@@ -34,7 +35,7 @@ async function main() {
         },
         create: {
           ...user,
-          password: "password123",
+          password: hashed,
           teamId: teamMap[teamName],
         },
       })
