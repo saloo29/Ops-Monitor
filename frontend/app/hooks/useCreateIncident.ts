@@ -6,10 +6,12 @@ export const useCreateIncident = () => {
 
   return useMutation({
     mutationFn: createIncident,
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: ["incidents"],
-      });
-    }
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['incidents'] }),
+        queryClient.invalidateQueries({ queryKey: ['teams'] }),
+        queryClient.invalidateQueries({ queryKey: ['dashboard'] }),
+      ]);
+    },
   });
 }

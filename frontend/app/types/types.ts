@@ -82,3 +82,32 @@ export type TeamResponse = {
   message: string;
   data: TeamDetails;
 };
+
+export type DashboardStats = {
+  active : {
+    value : number , 
+    olderThan7Days: number
+  },
+  critical : {
+    value : number,
+    unassigned: number
+  },
+  avgTTRMinutes : number | null,
+  resolvedLast24h: number,
+  investigating: number,
+  bySeverity: {
+    CRITICAL: number,
+    HIGH: number,
+    MEDIUM: number,
+    LOW: number
+  }
+}
+
+export type DashboardTrendPoint = {
+  day: string,
+  opened: number,
+  resolved: number
+}
+
+export type DashboardStatsResponse = { data: DashboardStats };
+export type DashboardTrendsResponse = { data: DashboardTrendPoint[] };

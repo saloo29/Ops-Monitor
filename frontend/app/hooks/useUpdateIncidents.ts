@@ -9,14 +9,10 @@ export const useUpdateIncident = () => {
 
     onSuccess: async () => {
       await Promise.all([
-        queryClient.invalidateQueries({
-          queryKey: ["incidents"],
-        }),
-        queryClient.invalidateQueries({
-          queryKey: ["teams"]
-        })
-      ])
-      
+        queryClient.invalidateQueries({ queryKey: ['incidents'] }),
+        queryClient.invalidateQueries({ queryKey: ['teams'] }),
+        queryClient.invalidateQueries({ queryKey: ['dashboard'] }),
+      ]);
       console.log("Mutation successful. Queries invalidated");
     },
   });
