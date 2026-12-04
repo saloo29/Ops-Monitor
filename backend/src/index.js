@@ -3,6 +3,7 @@ import cors from "cors";
 import userRoutes from './routes/userRoutes.js'
 import incidentRoutes from './routes/incidentRoutes.js'
 import teamsRoutes from './routes/teamRoutes.js'
+import dashboardRoutes from './routes/dashboardRoutes.js'
 
 const app = express();
 
@@ -17,6 +18,7 @@ app.use((res, req, next) => {
 app.use('/api', userRoutes);
 app.use('/api/incidents', incidentRoutes);
 app.use('/api/teams', teamsRoutes);
+app.use('/api/dashboard', dashboardRoutes);
 
 app.listen(3000, () => {
   console.log("server running on 3000")

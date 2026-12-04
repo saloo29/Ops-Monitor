@@ -59,21 +59,17 @@ model User {
 model Incident {
   incidentId String @id @default(uuid())
   incidentCode String @unique
-
   title String
   description String
   status IncidentStatus @default(OPEN)
   priority Priority @default(LOW)
-
   evidence Json?
-
   reporter User @relation("Reporter", fields: [reporterId], references: [userId])
   assignee User? @relation("Assignee", fields: [assigneeId], references: [userId])
   reporterId String
   assigneeId String ?
   teamId String?
   team Team? @relation(fields: [teamId], references: [teamId])
-
   createdAt DateTime @default(now())
   resolvedAt DateTime?
   events IncidentEvent[]

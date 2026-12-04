@@ -323,3 +323,91 @@ export const incidentsData = [
     createdAt: "2026-02-18T17:00:00Z",
   },
 ];
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+const daysAgo = (days) =>
+  new Date(Date.now() - days * DAY_MS);
+
+const minutesAfter = (date, minutes) =>
+  new Date(date.getTime() + minutes * 60 * 1000);
+
+
+const teamAssignments = {
+  Infrastructure: [
+    "sarah@opsmonitor.com",
+    "daniel@opsmonitor.com",
+  ],
+  Payments: [
+    "emily@opsmonitor.com",
+    "ryan@opsmonitor.com",
+  ],
+  Frontend: [
+    "olivia@opsmonitor.com",
+    "noah@opsmonitor.com",
+  ],
+  Backend: [
+    "sophia@opsmonitor.com",
+    "ethan@opsmonitor.com",
+  ],
+  "Search Engine": [
+    "mia@opsmonitor.com",
+    "lucas@opsmonitor.com",
+  ],
+};
+
+const teamNames = Object.keys(teamAssignments);
+
+let resolvedIndex = 0;
+
+export const seededIncidentsData = incidentsData.map((incident, index) => {
+  const teamName = teamNames[index % teamNames.length];
+
+  // Leave some incidents unassigned.
+  const isUnassigned = index % 4 === 0;
+
+  const assignees = teamAssignments[teamName];
+
+  const assigneeEmail = isUnassigned
+    ? null
+    : assignees[index % assignees.length];
+
+  let createdAt;
+  let resolvedAt = null;
+
+  if (incident.status === "RESOLVED") {
+    const currentResolvedIndex = resolvedIndex++;
+
+    // One incident resolved recently, others spread over 10 days.
+    const ageInHours =
+      currentResolvedIndex === 0
+        ? 4
+        : 24 * (1 + (currentResolvedIndex % 10));
+
+    resolvedAt = new Date(Date.now() - ageInHours * 60 * 60 * 1000);
+
+    const resolutionMinutes = [
+      45, 90, 120, 180, 240, 60, 150, 300,
+      75, 210, 360, 30, 480, 105, 165,
+    ][currentResolvedIndex % 15];
+
+    createdAt = new Date(
+      resolvedAt.getTime() - resolutionMinutes * 60 * 1000
+    );
+  } else {
+    // Some active incidents are older than 7 days.
+    const ageInDays = index % 5 === 0
+      ? 9 + (index % 4)
+      : index % 7;
+
+    createdAt = daysAgo(ageInDays);
+  }
+
+  return {
+    ...incident,
+    createdAt,
+    resolvedAt,
+    teamName,
+    assigneeEmail,
+  };
+});
