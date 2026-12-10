@@ -6,10 +6,15 @@ import { usersData } from "./data/users.js";
 import bcrypt from 'bcrypt';
 
 const prisma = new PrismaClient();
-const hashed = await bcrypt.hash(seedPassword, 10)
 
 async function main() {
   console.log("Starting seed...");
+  
+  const seedPassword = process.env.SEED_PASSWORD ?? "password123";
+  const hashed = await bcrypt.hash(seedPassword, 10)
+
+  console.log("seeding password length:", seedPassword.length); 
+
 
   const teams = await Promise.all(
     teamsData.map(team => 
@@ -32,6 +37,7 @@ async function main() {
           username: user.username,
           role: user.role,
           teamId: teamMap[teamName],
+          password: hashed
         },
         create: {
           ...user,

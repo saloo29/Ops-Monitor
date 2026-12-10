@@ -1,8 +1,9 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { useRouter, usePathname } from 'next/navigation'
 import ThemeToggle from '../shared/ThemeToggle'
+import { useState } from 'react'
 
 const links = [
   {href: '/dashboard', label: 'Dashboard'},
@@ -11,7 +12,25 @@ const links = [
 ]
 
 const NavBar = () => {
+  const [username] = useState<string | null>(() => {
+    if (typeof window !== "undefined") {
+      return localStorage.getItem("username");
+    }
+
+    return null;
+  });
+
+
+  const router = useRouter();
   const pathname = usePathname();
+  if (['/login', '/signup'].includes(pathname)) return null;
+
+  const logout = () => {
+    localStorage.removeItem('accessToken');
+    localStorage.removeItem('username');
+    router.replace('/login');
+  };
+
 
   return(
     <header className=" relative flex p-4 gap-x-8 items-center justify-between border-b border-border">
@@ -51,7 +70,11 @@ const NavBar = () => {
       </div>
         <div  className="mr-14 flex items-center justify-center gap-3">
           <ThemeToggle />
-          <span className='font-bold'>Admin</span>
+          <span>{username}</span>
+          <button 
+            onClick={logout}
+            className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-red-500 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-red-400 dark:border-slate-700"
+          >Logout</button>
         </div>
     </header>
   )

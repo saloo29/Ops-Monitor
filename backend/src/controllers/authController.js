@@ -52,11 +52,22 @@ export const signUpUser = async (req, res) => {
 
 
 export const loginUser = async (req, res) => {
+  console.log("LOGIN CONTROLLER HIT");
+
   try{
     const{username, password} = req.body;
     const existingUser = await prisma.User.findUnique({
       where: {username: username}
     });
+
+    console.log("User found:", !!existingUser);
+
+    if (existingUser) {
+      console.log(
+        "Is bcrypt hash:",
+        existingUser.password.startsWith("$2")
+      );
+    }
 
     if(!existingUser){
       return res.status(401).json({
@@ -64,6 +75,12 @@ export const loginUser = async (req, res) => {
       });
     }
     const matchedPassword = await bcrypt.compare(password, existingUser.password);
+
+    console.log("Username received:", JSON.stringify(username));
+    console.log("Password received type:", typeof password);
+    console.log("Password length:", password?.length);
+    console.log("Stored hash:", existingUser.password.substring(0, 7));
+    console.log("Password matched:", matchedPassword);
 
     if(matchedPassword ){
       const accessToken = jwt.sign({

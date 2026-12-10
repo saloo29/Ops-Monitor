@@ -26,7 +26,6 @@ const Dashboard = () => {
   if(error || !data) return <div>Failed to load stats...</div>
 
   const stats = data.data;
-
   
   console.log("here is stats", stats)
   return (
@@ -62,7 +61,7 @@ const Dashboard = () => {
         <section>
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-bold">Top Priority Incidents</h2>
-            <span className="text-xs text-muted-foreground">Latest 10</span>
+            <span className="text-xs font-semibold text-muted-foreground">Latest 5</span>
           </div>
 
           <div className="flex flex-col gap-3">

@@ -4,6 +4,7 @@ import userRoutes from './routes/userRoutes.js'
 import incidentRoutes from './routes/incidentRoutes.js'
 import teamsRoutes from './routes/teamRoutes.js'
 import dashboardRoutes from './routes/dashboardRoutes.js'
+import authenticate from "./middleware/auth.js";
 
 const app = express();
 
@@ -15,10 +16,10 @@ app.use((res, req, next) => {
   next();
 });
 
-app.use('/api', userRoutes);
-app.use('/api/incidents', incidentRoutes);
-app.use('/api/teams', teamsRoutes);
-app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/incidents', authenticate, incidentRoutes);
+app.use('/api/teams', authenticate, teamsRoutes);
+app.use('/api/dashboard', authenticate, dashboardRoutes);
 
 app.listen(3000, () => {
   console.log("server running on 3000")

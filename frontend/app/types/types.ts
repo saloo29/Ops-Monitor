@@ -111,3 +111,33 @@ export type DashboardTrendPoint = {
 
 export type DashboardStatsResponse = { data: DashboardStats };
 export type DashboardTrendsResponse = { data: DashboardTrendPoint[] };
+
+export type LoginPayload = {
+  username: string,
+  password: string
+}
+
+export type LoginResponse = {
+  message: string,
+  accessToken: string,
+  data: {
+    userId: string,
+    username: string
+  }
+}
+
+export type SignupPayload = { 
+  email: string; 
+  username: string; 
+  password: string 
+};
+
+export type SignupResponse = {
+  message: string;
+  user: { 
+    userId: string; 
+    email: string; 
+    username: string; 
+    role: string 
+  };
+};
