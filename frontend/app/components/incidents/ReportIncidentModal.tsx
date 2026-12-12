@@ -49,7 +49,7 @@ const ReportIncidentModal = ({ isOpen, onClose } : ReportIncidentModalProps) => 
  
 
   return (
-    <div className="fixed inset-0 z-50">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6">
       <div 
         className="absolute inset-0 bg-black/60 backdrop-blur-sm"
         onClick={onClose}
@@ -58,25 +58,28 @@ const ReportIncidentModal = ({ isOpen, onClose } : ReportIncidentModalProps) => 
           className="relative flex h-full items-center justify-center p-8"
           onClick={(e) => e.stopPropagation()}
         >
-          <div className=" relative z-10 flex flex-col rounded-2xl
+          <div className="relative z-10 flex flex-col 
+            rounded-t-2xl sm:rounded-2xl overflow-y-auto
             bg-card border border-slate-200 dark:border-slate-700
-            shadow-2xl w-full max-w-5xl mx-4 p-8 overlay">
-              <div className=" flex flex-col gap-4">
-                <div className="flex flex-row justify-between">
+            shadow-2xl w-full max-w-5xl p-5 sm:p-8 overlay">
+
+                <div className="flex flex-row justify-between gap-4 mb-5">
                   <div className="flex flex-col gap-1">
-                    <h2 className="font-slate-800 text-2xl font-semibold">
+                    <h2 className="text-xl sm:text-2xl font-semibold">
                       Report New Incident
                     </h2>
-                    <p className="text-base">Provide clear details and evidence for the responders.</p>
+                    <p className="text-sm sm:text-base text-muted-foreground">
+                      Provide clear details and evidence for the responders.
+                    </p>
                   </div>
-                  <button onClick={onClose} className="ml-4">
+                  <button onClick={onClose}  aria-label="Close" className="shrink-0">
                     <XMarkIcon className="w-6 h-6 text-slate-500"/>
                   </button>
               </div>
 
-              <div className="flex flex-2col justify-between gap-6">
-                <div className="w-full">
-                  <div className="flex flex-col gap-2">
+              <div className="flex flex-col md:flex-row gap-6">
+                <div className="w-full md:w-1/2 flex flex-col gap-4">
+                  <div className="flex flex-col sm:flex-row gap-4">
                     <label className="text-xs font-mono text-semibold uppercase text-slate-500 tracking-tight">Title</label>
                     <input 
                       value={title}
@@ -137,11 +140,11 @@ const ReportIncidentModal = ({ isOpen, onClose } : ReportIncidentModalProps) => 
                   </div>
                 </div>
 
-                <div className="w-full">
+                <div className="w-full md:w-1/2">
                   <div>
                     <label className="text-xs font-mono text-semibold uppercase text-slate-500 tracking-tight">Evidence & Screenshots</label>
-                    <div className="border-2 border-dashed border-slate-500 hover:border-indigo-500
-                      p-8 rounded-lg hover:bg-indigo-950/10 min-h-48
+                    <div className="mt-2 border-2 border-dashed border-slate-500 hover:border-indigo-500
+                      p-6 sm:p-8 rounded-lg hover:bg-indigo-950/10 min-h-40 md:min-h-48
                       flex flex-col justify-center items-center
                     ">
                       <div className="w-10 h-10 rounded-full dark:bg-slate-700 bg-slate-300 flex justify-center items-center mb-2">
@@ -158,7 +161,7 @@ const ReportIncidentModal = ({ isOpen, onClose } : ReportIncidentModalProps) => 
 
               <div className="border bg-slate-900 mt-2 mb-2"></div>
               
-              <div className="flex justify-end gap-3 mt-2">
+              <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-slate-200 dark:border-slate-800">
                 <button
                   onClick={onClose}
                   className="px-4 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
@@ -179,7 +182,7 @@ const ReportIncidentModal = ({ isOpen, onClose } : ReportIncidentModalProps) => 
               </div>
             </div>
           </div>
-        </div>
+       
       </div>
     </div>
   )

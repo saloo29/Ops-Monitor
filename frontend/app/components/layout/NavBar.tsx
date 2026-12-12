@@ -33,12 +33,12 @@ const NavBar = () => {
 
 
   return(
-    <header className=" relative flex p-4 gap-x-8 items-center justify-between border-b border-border">
-      <div className="flex items-center gap-2 ml-8">
+    <header className=" relative flex flex-wrap items-center justify-between border-b border-border gap-y-3 px-4 md:px-8 py-3">
+      <div className="flex items-center gap-2">
         <span className="text-lg font-bold bg-indigo-600 w-8 h-8 rounded-sm flex items-center justify-center shadow-[0_0_12px_rgba(99,102,241,0.6)]">
           O
         </span>
-        <span className="text-lg font-bold">
+        <span className="text-base sm:text-base font-bold hidden sm:inline">
           OpsMonitor
           <span className="text-indigo-600 shadow-[0_0_0_rgba(99,102,241,0.8)]">
             Intelligence
@@ -46,16 +46,16 @@ const NavBar = () => {
         </span>
       </div>
 
-      <div className="flex gap-6 items-center absolute left-1/2 -translate-x-1/2">
+      <nav className="order-last w-full flex justify-center gap-6 
+      md:order-0 md:w-auto md:absolute md:left-1/2 md:-translate-x-1/2">
         {links.map((link) => { 
           const isActive = pathname === link.href
-
           return(
             <Link
               key={link.href}
               href={link.href}
               className={`
-                font-bold text-base hover:text-slate-900 dark:hover:text-white transition-colors duration-200
+                font-bold text-sm md:text-base hover:text-slate-900 dark:hover:text-white transition-colors duration-200
                 ${isActive 
                   ? 'text-indigo-600 dark:text-indigo-400 underline' 
                   : 'text-slate-500 dark:text-slate-400'
@@ -67,10 +67,10 @@ const NavBar = () => {
           )
         })
         }
-      </div>
-        <div  className="mr-14 flex items-center justify-center gap-3">
+      </nav>
+        <div  className="flex items-center gap-2 sm:gap-3">
           <ThemeToggle />
-          <span>{username}</span>
+          <span className='hidden sm:inline text-sm'>{username}</span>
           <button 
             onClick={logout}
             className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-red-500 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-red-400 dark:border-slate-700"

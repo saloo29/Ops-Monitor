@@ -11,13 +11,13 @@ type WrapperProps = {
 
 const PageWrapper = ({ children, title, description } : WrapperProps) => {
   return (
-    <div className='relative w-full px-8 py-10'>
+    <div className='relative w-full px-4 sm:px-6 lg:px-8 pt-6 lg:pt-10 pb-24'>
       <div className='w-full max-w-7xl mx-auto'>
         {(title || description) && (
           <div className='flex flex-col mb-6'>
-            {title && <h1 className='font-bold text-2xl'>{title}</h1>}
+            {title && <h1 className='font-bold text-2xl sm:text-2xl'>{title}</h1>}
             {description && (
-              <p className='text-base text-muted-foreground'>{description}</p>
+              <p className='text-base sm:text-base text-muted-foreground'>{description}</p>
             )}
           </div>
         )}
