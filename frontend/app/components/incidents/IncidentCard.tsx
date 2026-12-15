@@ -41,7 +41,7 @@ const IncidentCard =  ({
       w-full flex flex-1 flex-col  min-h-0
     ">
        {/* top-level metadata row - left and right ends**/}
-      <div className="flex items-start justify-between ">
+      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
         {/* LEFT - badge + id + duration + incident name + tags **/}
           <div className="
             flex flex-col gap-2 items-start
@@ -74,27 +74,30 @@ const IncidentCard =  ({
 
         {/* RIGHT- status + assignment + reporterid **/}
           <div className="
-            flex flex-col items-end gap-2
+            flex flex-row flex-wrap items-center gap-x-3 gay-y-1
+            sm:flex-col sm:items-end sm:gap-2
           ">
             <StatusDot status={incident.status} variant='pill'/>
-            <p className="
-              font-mono text-xs font-semibold text-muted-foreground
-            ">ASSIGNMENT</p>
-            <p className="
-              text-xs text-muted-foreground font-medium
-            ">
-              {incident?.reporterId.slice(0, 8).toUpperCase()}
-            </p>
+            <div className="flex items-center gap-2 sm:flex-col sm:items-end sm:gap-1">
+              <p className="
+                font-mono text-xs font-semibold text-muted-foreground
+              ">ASSIGNMENT</p>
+              <p className="
+                text-xs text-muted-foreground font-medium
+              ">
+                {incident?.assignee?.username.toUpperCase()}
+              </p>
+            </div>
           </div>    
       </div>
 
       {/*TWO COLUMN BODY**/}
-      <div className='flex gap-4 mt-6 min-w-0'>
+      <div className='flex flex-col lg:flex-row gap-6 mt-6 min-w-0'>
         {/*right side - incident timeline + description **/}
         <div className='flex flex-col flex-1 min-w-0'>     
             <div className="mb-4">
               <span className="
-                uppercase font-semibold font-mono text-sm text-slate-500 tracking-tight mb-4
+              uppercase font-semibold font-mono text-xs text-slate-500 tracking-tight 
               ">INCIDENT TIMELINE
               </span>
               <div className='mt-6 mb-6'>
@@ -186,7 +189,7 @@ const IncidentCard =  ({
         </div>
 
         {/*left side - command center + intelligence **/}
-        <div className='flex shrink-0 gap-4 flex-col w-52'>
+        <div className='flex gap-4 flex-col w-full xl:shrink-0 xl:w-52'>
           <div>
             <span className="uppercase font-semibold font-mono text-xs text-slate-500 tracking-tight"
             >

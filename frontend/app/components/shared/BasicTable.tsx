@@ -60,7 +60,7 @@ function BasicTable <T extends WithId>({
   )
 
   return(
-    <div className="bg-slate-100/50 dark:bg-slate-800/50 border border-slate-300 dark:border-slate-800 overflow-hidden rounded-sm shadow-sm" >
+    <div className="bg-slate-100/50 dark:bg-slate-800/50 border border-slate-300 dark:border-slate-800 overflow-x-auto rounded-sm shadow-sm" >
       <table className='w-full border-collapse'>
         <thead >
           {table.getHeaderGroups().map((headerGroup) => (

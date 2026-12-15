@@ -80,3 +80,28 @@ export const collapsedIncidentColumns: ColumnDef<Incident>[] = [
     )
   }
 ]
+
+export const mobileIncidentColumns: ColumnDef<Incident>[] = [
+  {
+    accessorKey: "title",
+    header: "INCIDENT",
+    cell: ({ row }) => (
+      <div className="flex flex-col gap-1.5 px-3 py-2">
+        <span className="font-bold text-sm text-slate-900 dark:text-slate-200 line-clamp-2">
+          {row.original.title}
+        </span>
+        <div className="flex items-center gap-2">
+          <SeverityBadge level={row.original.priority} />
+          <span className="text-xs text-muted-foreground">
+            {row.original.incidentCode}
+          </span>
+        </div>
+      </div>
+    ),
+  },
+  {
+    accessorKey: "status",
+    header: "STATUS",
+    cell: ({ row }) => <StatusBadge status={row.original.status} />,
+  }
+]

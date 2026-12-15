@@ -79,11 +79,12 @@ const ReportIncidentModal = ({ isOpen, onClose } : ReportIncidentModalProps) => 
 
               <div className="flex flex-col md:flex-row gap-6">
                 <div className="w-full md:w-1/2 flex flex-col gap-4">
-                  <div className="flex flex-col sm:flex-row gap-4">
-                    <label className="text-xs font-mono text-semibold uppercase text-slate-500 tracking-tight">Title</label>
+                  <div className="flex flex-col sm:flex-col gap-4">
+                    <label className="text-sm font-mono font-semibold uppercase text-slate-500 tracking-tight">Title</label>
                     <input 
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
+                      autoFocus={typeof window !== 'undefined' && window.innerWidth >= 768}
                       placeholder="e.g API Gateway Timeout in US-East-1"
                       className="border border-slate-300 dark:border-slate-700 rounded-lg p-4 text-sm 
                       dark:bg-slate-800 bg-slate-100 focus:outline focus:ring-1 focus:ring-indigo-500"
@@ -91,7 +92,7 @@ const ReportIncidentModal = ({ isOpen, onClose } : ReportIncidentModalProps) => 
                   </div>
 
                   <div className="flex flex-col gap-2 mt-4">
-                    <label className="text-xs font-mono text-semibold uppercase text-slate-500 tracking-tight">Description</label>
+                    <label className="text-sm font-mono text-bold uppercase text-slate-500 tracking-tight">Description</label>
                     <textarea 
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
@@ -105,7 +106,7 @@ const ReportIncidentModal = ({ isOpen, onClose } : ReportIncidentModalProps) => 
 
                   <div className="mt-4 flex flex-row justify-between gap-4">
                     <div className="flex flex-col gap-2 w-full">
-                      <label className="text-xs font-mono text-semibold uppercase text-slate-500 tracking-tight">Priority</label>
+                      <label className="text-sm font-mono font-bold uppercase text-slate-500 tracking-tight">Priority</label>
                       <select
                         value={priority}
                         onChange={(e) => setPriority(e.target.value as IncidentPriority)}
@@ -120,7 +121,7 @@ const ReportIncidentModal = ({ isOpen, onClose } : ReportIncidentModalProps) => 
                     </div>
 
                     <div className="w-full flex flex-col gap-2">
-                      <label className="uppercase text-xs font-mono text-semibold text-slate-500">Team</label>
+                      <label className="uppercase text-sm font-mono text-bold text-slate-500">Team</label>
                       <select
                       value={teamId}
                       onChange={(e) => setTeamId(e.target.value)}
@@ -157,10 +158,7 @@ const ReportIncidentModal = ({ isOpen, onClose } : ReportIncidentModalProps) => 
                     </div>
                   </div>
                 </div>
-              </div>
-
-              <div className="border bg-slate-900 mt-2 mb-2"></div>
-              
+              </div>              
               <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-slate-200 dark:border-slate-800">
                 <button
                   onClick={onClose}

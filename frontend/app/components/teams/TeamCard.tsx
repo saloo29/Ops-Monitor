@@ -15,10 +15,10 @@ const TeamCard = ({ team }: { team: Team }) => {
   });
 
   return (
-    <div className="border border-slate-300 dark:border-slate-800 rounded-xl p-6  flex flex-col gap-4 shadow-sm bg-card cursor-pointer">
+    <div className="border border-slate-300 dark:border-slate-800 rounded-xl p-6  flex flex-col gap-4 shadow-sm bg-card sm:p-6">
       <div className="flex justify-between items-start">
-        <div>
-          <h3 className="font-bold text-lg hover:text-indigo-500">{team.name}</h3>
+        <div className="min-w-0">
+          <h3 className="font-bold text-lg truncate hover:text-indigo-500">{team.name}</h3>
           <p className="text-sm text-muted-foreground">
             {team.members.length} members
           </p>
@@ -33,7 +33,7 @@ const TeamCard = ({ team }: { team: Team }) => {
 
       <Link
         href={`/teams/${team.teamId}`}
-        className="border rounded-md py-2 text-center text-sm font-semibold
+        className="border rounded-md py-2 text-center text-sm font-semibold cursor-pointer
           dark:hover:bg-slate-700 transition-colors dark:bg-slate-800 bg-slate-200 hover:bg-slate-300"
       >
         View Dashboard

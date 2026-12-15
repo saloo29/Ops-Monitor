@@ -4,7 +4,8 @@ import { Incident, IncidentStatus } from "@/app/types/types";
 import { useState } from 'react';
 import IncidentCard from '../incidents/IncidentCard';   
 import { XMarkIcon, ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/solid";
-import { incidentColumns, collapsedIncidentColumns } from "./columns";
+import { incidentColumns, collapsedIncidentColumns, mobileIncidentColumns } from "./columns";
+import { useMediaQuery } from "@/app/hooks/useMediaQuery";
 
 const IncidentList = () => {
   const[page, setPage] = useState(1);
@@ -15,6 +16,7 @@ const IncidentList = () => {
   const { data, error, isLoading } = useIncident(page, pageSize, status);
   console.log(data)
 
+  const isMobile = useMediaQuery('(max-width: 767px)')
 
   if (error) return <div>Something went wrong</div>        
   if (isLoading) return <div>Loading...</div>
@@ -22,6 +24,7 @@ const IncidentList = () => {
   const incidents = data?.data || [];
   const totalIncidents = data?.meta?.total
   const totalPages = data?.meta?.totalPages || 1;
+
 
   const selectedIncident = incidents.find(
     (inc)=> inc.incidentId === selectedIncidentId
@@ -49,13 +52,12 @@ const IncidentList = () => {
     { length: endPage - startPage + 1 },
     (_, index) => startPage + index
   )
-
  
   return (
     <div>
-      <div className="flex justify-between mb-4 items-center">
-        <div className="flex justify-center items-center text-center gap-2">
-          <h3 className="font-bold text-lg">Incident Explorer</h3>
+      <div className="flex flex-col sm:flex-row sm:justify-between gap-3 mb-4 items-start">
+        <div className="flex items-center justify-center gap-2 sm:flex-row">
+          <h3 className="font-bold text-lg">All Incidents</h3>
           <span className="border rounded-full text-xs font-mono px-1 bg-slate-200 dark:bg-slate-700"> {totalIncidents} items</span>
         </div>
         <div className="bg-slate-200 border dark:bg-slate-800 border-slate-300 dark:border-slate-800 rounded-lg px-1 py-1 flex justify-center gap-2 hover:cursor">
@@ -89,12 +91,12 @@ const IncidentList = () => {
           >Resolved</button>
         </div>
       </div>
-      <div className="flex gap-6 overflow-hidden">
-        
-        <div className={`transition-all duration-300 min-w-0 shrink-0 ${selectedIncident ? 'w-[45%]' : 'w-full'}`}>
+      <div className="flex gap-6 overflow-hidden lg:">
+
+        <div className={`transition-all duration-300 min-w-0 shrink-0 ${selectedIncident ? 'hidden lg:block lg:w-[45%] lg:shrink-0' : 'w-full'}`}>
           <BasicTable   
             data={incidents} 
-            columns={selectedIncident ? collapsedIncidentColumns : incidentColumns} 
+            columns={isMobile ? mobileIncidentColumns : selectedIncident ? collapsedIncidentColumns : incidentColumns} 
             onRowClick={handleRowClick}
             selectedId={selectedIncidentId}
           />
@@ -104,9 +106,15 @@ const IncidentList = () => {
         {selectedIncident && (
           <div className="flex-1 min-w-0 animate-in slide-in-from-right duration-300">
           <div className="
-            flex justify-between px-4 mb-2
+            flex items-center justify-between px-4 mb-2
           ">
-            <h2 className="font-mono text-base text-slate-500 uppercase font-bold tracking-tighter">
+            <button
+              onClick={() => setSelectedIncidentId(null)}
+              className="lg:hidden flex items-center gap-1 text-sm font-semibold text-muted-foreground"
+            >
+              <ChevronLeftIcon className="w-4 h-4" /> Back to list
+            </button>
+            <h2 className="hidden lg:block font-mono text-base text-slate-500 uppercase font-bold tracking-tighter">
               Incident Details
             </h2>
             <button onClick={() => setSelectedIncidentId(null)}>
