@@ -3,19 +3,15 @@ import { IncidentSchema, PatchIncidentSchema } from "../validations/incidentSche
 import { PRIORITY, STATUS } from "../utils/enums.js";
 import { Prisma } from "@prisma/client";
 import { generateIncidentCode } from "../utils/generateIncidentCode.js";
-import { includes } from "zod";
-
+import { z } from 'zod';
 
 export const createIncident = async (req, res) => {
-  const { title, description, status, priority, teamId} = IncidentSchema.parse(req.body);
-
-  console.log(req.body);
-  console.log(req.user);
-
-  const MAX_RETRIES = 5;
+  const MAX_RETRIES = 8;
 
   for(let attempt = 0; attempt < MAX_RETRIES; attempt++) {
     try {
+      const { title, description, status, priority, teamId} = IncidentSchema.parse(req.body);
+      
       const incident = await prisma.$transaction(async (tx) => {
         const incidentCode = await generateIncidentCode(tx);
         
@@ -26,7 +22,7 @@ export const createIncident = async (req, res) => {
             priority: priority || PRIORITY.LOW,
             status: status || STATUS.OPEN,
             incidentCode,
-            reporterId: "96efe861-7b56-4e6b-9104-c03d9a909de3",
+            reporterId: req.user.userId,
             teamId
           }
         })
@@ -34,31 +30,39 @@ export const createIncident = async (req, res) => {
         isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
       });
 
+      console.log("reporterId:", req.user?.userId, "| req.user:", req.user);
+
       return res.status(201).json({
-        message: " Incident created successfully",
+        message: "Incident created successfully",
         incident
       });
     }
 
     catch (err) {
-        console.error(err);
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ 
+          message: "Validation failed", 
+          error: err.issues.map(i => i.message) 
+        });
+      }
+      
+      const retryable = err?.code === 'P2002' || err?.code === 'P2034';
 
+      if(retryable && attempt < MAX_RETRIES - 1) {
+        const backoff = 50 * (attempt + 1) + Math.random() * 50;
 
-      const isUniqueViolation = err?.code === 'P2002';
-      const isSerializationFailure = err?.code === '40001';
-      if((isUniqueViolation || isSerializationFailure) && attempt < MAX_RETRIES - 1) {
-        await new Promise (res => 
-          setTimeout(res, 50 * (attempt + 1))
-        );
-        
+        await new Promise (resolve => 
+          setTimeout(resolve, backoff));
         continue;
       }
-      return res.status(400).json({
-        message: "Failed to create incident",
-        error: err
-      })
-    }
-  } 
+
+
+    return res.status(500).json({
+      message: "Failed to create incident",
+      code: err?.code,
+      error: err?.message,
+    });
+    }} 
 }
 
 export const getIncidents = async (req, res) => {
@@ -157,10 +161,6 @@ export const patchIncident = async (req, res) =>{
   try{
     const {id} = req.params;
     const {status, priority, assigneeId, description} = PatchIncidentSchema.parse(req.body);
-
-    console.log(status);
-    console.log("req.body looks like:", req.body);
-
     const data = {};
 
     if(status) data.status = status;
@@ -200,7 +200,6 @@ export const patchIncident = async (req, res) =>{
   } catch(err) {
     return res.status(500).json({
       message: err.message
-    })
+    });
   }
-
 }

@@ -5,7 +5,7 @@ const authenticate = (req, res, next) => {
 
   console.log("extracted token here:", token);
 
-  if(!token){return res.status(401).json({message: "Token missing"})};
+  if(!token){return res.status(401).json({message: "Invalid or expired token"})};
 
   try { 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
@@ -16,7 +16,7 @@ const authenticate = (req, res, next) => {
     next();
   } catch (error) {
       return res.status(401).json({
-        message: 'Invlaid or expired token'
+        message: 'Invalid or expired token'
       });
     }
 }

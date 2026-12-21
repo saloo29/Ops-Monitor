@@ -76,12 +76,6 @@ export const loginUser = async (req, res) => {
     }
     const matchedPassword = await bcrypt.compare(password, existingUser.password);
 
-    console.log("Username received:", JSON.stringify(username));
-    console.log("Password received type:", typeof password);
-    console.log("Password length:", password?.length);
-    console.log("Stored hash:", existingUser.password.substring(0, 7));
-    console.log("Password matched:", matchedPassword);
-
     if(matchedPassword ){
       const accessToken = jwt.sign({
         userId: existingUser.userId,
