@@ -117,7 +117,10 @@ const IncidentList = () => {
             <h2 className="hidden lg:block font-mono text-base text-slate-500 uppercase font-bold tracking-tighter">
               Incident Details
             </h2>
-            <button onClick={() => setSelectedIncidentId(null)}>
+            <button 
+              aria-label="Close details"
+              onClick={() => setSelectedIncidentId(null)}
+            >
               <XMarkIcon className="w-6 h-6 stroke-slate-500 stroke-2"/>
             </button>
           
@@ -136,6 +139,7 @@ const IncidentList = () => {
           <button 
             onClick={() => setPage(page -1)}
             disabled={page === 1}
+            aria-label="Previous page"
             className="w-8 h-8 flex items-center justify-center rounded border border-slate-300 dark:border-slate-700 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           >
             <ChevronLeftIcon className="w-4 h-4 stroke-slate-500 stroke-2"/> 
@@ -161,6 +165,7 @@ const IncidentList = () => {
           <button
             onClick={() => setPage(page + 1)}
             disabled={page === totalPages}
+            aria-label="Next page"
             className="w-8 h-8 flex items-center justify-center rounded border border-slate-300 dark:border-slate-700 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           >
             <ChevronRightIcon className="w-4 h-4 stroke-slate-500 stroke-2"/>
