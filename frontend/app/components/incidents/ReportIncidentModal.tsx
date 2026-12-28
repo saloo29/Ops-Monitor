@@ -80,8 +80,9 @@ const ReportIncidentModal = ({ isOpen, onClose } : ReportIncidentModalProps) => 
               <div className="flex flex-col md:flex-row gap-6">
                 <div className="w-full md:w-1/2 flex flex-col gap-4">
                   <div className="flex flex-col sm:flex-col gap-4">
-                    <label className="text-sm font-mono font-semibold uppercase text-slate-500 tracking-tight">Title</label>
+                    <label htmlFor="incident-title" className="text-sm font-mono font-semibold uppercase text-slate-500 tracking-tight">Title</label>
                     <input 
+                      id="incident-title"
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
                       autoFocus={typeof window !== 'undefined' && window.innerWidth >= 768}
@@ -92,8 +93,9 @@ const ReportIncidentModal = ({ isOpen, onClose } : ReportIncidentModalProps) => 
                   </div>
 
                   <div className="flex flex-col gap-2 mt-4">
-                    <label className="text-sm font-mono text-bold uppercase text-slate-500 tracking-tight">Description</label>
+                    <label htmlFor="incident-description" className="text-sm font-mono text-bold uppercase text-slate-500 tracking-tight">Description</label>
                     <textarea 
+                      id="incident-description"
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
                       placeholder="What is failing? What are the symptoms"
@@ -121,8 +123,9 @@ const ReportIncidentModal = ({ isOpen, onClose } : ReportIncidentModalProps) => 
                     </div>
 
                     <div className="w-full flex flex-col gap-2">
-                      <label className="uppercase text-sm font-mono text-bold text-slate-500">Team</label>
+                      <label htmlFor="incident-team" className="uppercase text-sm font-mono text-bold text-slate-500">Team</label>
                       <select
+                      id="incident-team"
                       value={teamId}
                       onChange={(e) => setTeamId(e.target.value)}
                       disabled={teamsLoading}
