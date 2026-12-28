@@ -8,13 +8,13 @@ import bcrypt from 'bcrypt';
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log("Starting seed...");
+  const seedPassword = process.env.SEED_PASSWORD;
   
-  const seedPassword = process.env.SEED_PASSWORD ?? "password123";
+  if(!process.env.SEED_PASSWORD) {
+    throw new Error("SEED_PASSWORD is required to seed the database");
+  }
+  
   const hashed = await bcrypt.hash(seedPassword, 10)
-
-  console.log("seeding password length:", seedPassword.length); 
-
 
   const teams = await Promise.all(
     teamsData.map(team => 

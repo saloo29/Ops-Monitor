@@ -8,13 +8,10 @@ import authenticate from "./middleware/auth.js";
 
 const app = express();
 
-app.use(cors());
-app.use(express.json());
-
-app.use((req, res, next) => {
-  console.log("Incoming request is " +  req.method + req.url);
-  next();
-});
+app.use(cors({
+  origin: process.env.FRONTEND_ORIGIN,
+}));
+app.use(express.json({ limit: "1mb" }));
 
 app.use('/api/users', userRoutes);
 app.use('/api/incidents', authenticate, incidentRoutes);

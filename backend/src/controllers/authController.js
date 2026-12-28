@@ -14,8 +14,8 @@ export const signUpUser = async (req, res) => {
     const existingUser = await prisma.User.findUnique({
       where: {email: validatedData.email}
     });
-
-    if(existingUser) {
+    
+    if (existingUser) {
       return res.status(409).json({
         message: "User already exists."
       });
@@ -38,36 +38,27 @@ export const signUpUser = async (req, res) => {
       user : { userId: user.userId, email: user.email, username: user.username, role: user.role}
     });
   } catch (error) {
-    if(error instanceof z.ZodError) {
+     if (error instanceof z.ZodError) {
       return res.status(400).json({
         message: "Validation failed",
         error: error.issues.map(err => err.message)
       });
     }
+     console.error("Login failed:", error);
+
     return res.status(500).json({
-      error: error.message
+      error: "Internal server error"
     });
   };
 };
 
 
 export const loginUser = async (req, res) => {
-  console.log("LOGIN CONTROLLER HIT");
-
   try{
     const{username, password} = req.body;
     const existingUser = await prisma.User.findUnique({
       where: {username: username}
     });
-
-    console.log("User found:", !!existingUser);
-
-    if (existingUser) {
-      console.log(
-        "Is bcrypt hash:",
-        existingUser.password.startsWith("$2")
-      );
-    }
 
     if(!existingUser){
       return res.status(401).json({
@@ -98,8 +89,10 @@ export const loginUser = async (req, res) => {
       });
     }
   } catch(error){
-    return res.status(400).json({
-      message: error.message
+    console.error("Login failed:", error);
+    
+    return res.status(500).json({
+      message: "Internal server error"
     });
   }
 }

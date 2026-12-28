@@ -57,7 +57,8 @@ export const getDashboardStats = async (req, res) => {
     });
   } catch (err) {
     console.error("dashboard stats error:", err);
-    return res.status(500).json({ message: err.message });
+  
+    return res.status(500).json({ message: "Unable to load dashboard stats" });
   }
 };
 
@@ -101,6 +102,7 @@ export const getDashboardTrends = async (req, res) => {
     return res.status(200).json({ data: series });
   } catch (err) {
     console.error("dashboard trends error:", err);
-    return res.status(500).json({ message: err.message });
+  
+    return res.status(500).json({ message: "Unable to load dashboard trends" });
   }
 };

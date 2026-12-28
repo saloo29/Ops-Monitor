@@ -30,8 +30,6 @@ export const createIncident = async (req, res) => {
         isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
       });
 
-      console.log("reporterId:", req.user?.userId, "| req.user:", req.user);
-
       return res.status(201).json({
         message: "Incident created successfully",
         incident
@@ -50,18 +48,13 @@ export const createIncident = async (req, res) => {
 
       if(retryable && attempt < MAX_RETRIES - 1) {
         const backoff = 50 * (attempt + 1) + Math.random() * 50;
-
         await new Promise (resolve => 
           setTimeout(resolve, backoff));
         continue;
       }
 
 
-    return res.status(500).json({
-      message: "Failed to create incident",
-      code: err?.code,
-      error: err?.message,
-    });
+    return res.status(500).json({message: "Failed to create incident" });
     }} 
 }
 
@@ -125,7 +118,7 @@ export const getIncidents = async (req, res) => {
      });
   } catch(err) {
     return res.status(500).json({
-      message: err.message
+      message: "Internal server error",
     });
   }
 }
@@ -151,7 +144,7 @@ export const getIncidentById = async (req, res) => {
     })
   } catch(err) {
     return res.status(500).json({
-      message: err.message
+      message: "Internal server error",
     })
   }
 }
@@ -168,7 +161,6 @@ export const patchIncident = async (req, res) =>{
     if(assigneeId)  data.assigneeId = assigneeId;
     if(description) data.description = description;
 
-    console.log("data looks like:", data);
 
     if (status) { 
       if (status === "RESOLVED") {
@@ -191,15 +183,13 @@ export const patchIncident = async (req, res) =>{
       data
     });
 
-    console.log("updatedincident looks", updatedIncident)
-
     res.status(201).json({
       message: "Incident updated successfully!",
       updatedIncident
     });
   } catch(err) {
     return res.status(500).json({
-      message: err.message
+      message: "Internal server error",
     });
   }
 }

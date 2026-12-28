@@ -29,7 +29,7 @@ export const getTeams = async (req, res) => {
   } catch (err) {
     console.error("get teams error:", err)
 
-    return res.status(500).json({ message: err.message });
+    return res.status(500).json({ message:  "Internal server error", });
   }
 }
 
@@ -76,7 +76,7 @@ export const getTeamById = async (req, res) => {
     console.error("get team by id error:", err);
 
     return res.status(500).json({ 
-      message: err.message 
+      message:  "Internal server error",
     });
   }
 }
