@@ -14,7 +14,6 @@ const IncidentList = () => {
   const [status, setStatus] = useState<IncidentStatus | undefined>()
   
   const { data, error, isLoading } = useIncident(page, pageSize, status);
-  console.log(data)
 
   const isMobile = useMediaQuery('(max-width: 767px)')
 

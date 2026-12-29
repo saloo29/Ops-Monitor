@@ -10,8 +10,6 @@ export const formatDuration = (
     : new Date()
 
   const diffMs = end.getTime() - created.getTime();
-  console.log(diffMs);
-
   const totalMinutes = Math.floor(diffMs / (1000 * 60))
 
   if(totalMinutes < 60){

@@ -13,7 +13,6 @@ export const useUpdateIncident = () => {
         queryClient.invalidateQueries({ queryKey: ['teams'] }),
         queryClient.invalidateQueries({ queryKey: ['dashboard'] }),
       ]);
-      console.log("Mutation successful. Queries invalidated");
     },
   });
 }

@@ -5,15 +5,6 @@ import Link from 'next/link';
 const TeamCard = ({ team }: { team: Team }) => {
   const activeIncidents = team.incidents.length; // already filtered to non-resolved on backend
 
-  console.table({
-    viewportHeight: window.innerHeight,
-    documentHeight: document.documentElement.scrollHeight,
-    bodyHeight: document.body.scrollHeight,
-    htmlHeight: document.documentElement.getBoundingClientRect().height,
-    navbarHeight: document.querySelector("header")?.getBoundingClientRect().height,
-    mainHeight: document.querySelector("main")?.getBoundingClientRect().height,
-  });
-
   return (
     <div className="border border-slate-300 dark:border-slate-800 rounded-xl p-6  flex flex-col gap-4 shadow-sm bg-card sm:p-6">
       <div className="flex justify-between items-start">

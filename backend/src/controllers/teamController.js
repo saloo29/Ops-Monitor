@@ -1,8 +1,6 @@
 import prisma from "../lib/prisma.js"
 
 export const getTeams = async (req, res) => {
-  console.log("Team controller hit")
-
   try {
     const teams = await prisma.team.findMany({
       include: {
@@ -34,8 +32,6 @@ export const getTeams = async (req, res) => {
 }
 
 export const getTeamById = async (req, res) => {
-  console.log("Api getteamsbyId is hit")
-
   try {
     const { teamId } = req.params;
 

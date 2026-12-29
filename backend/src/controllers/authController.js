@@ -44,7 +44,7 @@ export const signUpUser = async (req, res) => {
         error: error.issues.map(err => err.message)
       });
     }
-     console.error("Login failed:", error);
+     console.error("Signup failed:", error);
 
     return res.status(500).json({
       error: "Internal server error"

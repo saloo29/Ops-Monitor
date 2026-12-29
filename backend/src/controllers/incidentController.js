@@ -104,7 +104,6 @@ export const getIncidents = async (req, res) => {
         where: filters
       })
     ]);
-    console.log(incidents);
      
     return res.status(200).json({
       message: "Incidents fetched successfully",

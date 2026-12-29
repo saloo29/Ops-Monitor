@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { beforeEach, afterAll } from 'vitest';
 
 // must run BEFORE prisma is imported

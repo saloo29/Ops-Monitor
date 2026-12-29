@@ -30,9 +30,6 @@ const IncidentCard =  ({
   const prevStatus = STEPS[currentIndex - 1];
   const nextStatus = STEPS[currentIndex + 1];
 
-
-  console.log("hello incident card " + incident?.title);
-
   return (
     <div className="
       border-2 dark:border-blue-900/70 

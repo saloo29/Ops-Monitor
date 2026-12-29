@@ -27,7 +27,6 @@ const Dashboard = () => {
 
   const stats = data.data;
   
-  console.log("here is stats", stats)
   return (
     <PageWrapper
       title='Systems Health'
