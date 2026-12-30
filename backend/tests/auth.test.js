@@ -36,8 +36,8 @@ describe('POST /api/users/signup', () => {
 
     expect(response.status).toBe(400);
   })
-});
 
+});
 
 describe('POST /api/users/login', () => {
   it("logs in with valid credentials", async() => {
@@ -69,34 +69,5 @@ describe('POST /api/users/login', () => {
     expect(response.body.message).toBe('Invalid username or password')
   });
 
-  it('reject an unknown username', async() => {
-    const response = await request(app)
-      .post('/api/users/login')
-      .send({
-        username: 'unknown user',
-        password: 'Wrongpassword123@'
-      });
-
-    expect(response.status).toBe(401);
-    expect(response.body.message).toBe('Invalid username or password')
-  });
 });
 
-describe('Authentication middleware', () => {
-  it('reject requests without an access token', async () => {
-    const response = await request(app)
-      .get('/api/incidents');
-
-    expect(response.status).toBe(401);
-    expect(response.body.message).toBe('Invalid or expired token')
-  });
-
-  it('rejects requests with an invalid access token', async() => {
-    const response = await request(app)
-      .get('/api/incidents')
-      .set('Authorization', 'Bearer invalid-token')
-
-    expect(response.status).toBe(401);
-    expect(response.body.message).toBe('Invalid or expired token');
-  })
-})

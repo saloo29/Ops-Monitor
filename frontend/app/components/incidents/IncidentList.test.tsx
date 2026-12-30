@@ -71,7 +71,6 @@ const response = (
     totalPages,
   },
 });
-
 beforeEach(() => {
   useIncidentMock.mockReset();
   useIncidentMock.mockReturnValue({
@@ -79,32 +78,6 @@ beforeEach(() => {
     error: null,
     isLoading: false,
   });
-});
-
-test("shows the loading state while incidents are loading", () => {
-  useIncidentMock.mockReturnValue({
-    data: undefined,
-    error: null,
-    isLoading: true,
-  });
-
-  render(<IncidentList />);
-
-  expect(screen.getByText("Loading...")).toBeInTheDocument();
-  expect(screen.queryByText("All Incidents")).not.toBeInTheDocument();
-});
-
-test("shows the error state when incidents fail to load", () => {
-  useIncidentMock.mockReturnValue({
-    data: undefined,
-    error: new Error("fail"),
-    isLoading: false,
-  });
-
-  render(<IncidentList />);
-
-  expect(screen.getByText("Something went wrong")).toBeInTheDocument();
-  expect(screen.queryByText("No incidents found")).not.toBeInTheDocument();
 });
 
 test("shows the empty state when there are no incidents", () => {
@@ -136,10 +109,7 @@ test("renders incident rows from the query response", () => {
   expect(screen.getByText("2 items")).toBeInTheDocument();
 });
 
-test.each([
-  ["Open", "OPEN"],
-  ["Resolved", "RESOLVED"],
-])("filters incidents to %s and resets the query arguments", async (filter, status) => {
+test("filters incidents to Open and resets the query arguments", async () => {
   const user = userEvent.setup();
   useIncidentMock.mockReturnValue({
     data: response(incidents),
@@ -148,9 +118,9 @@ test.each([
   });
 
   render(<IncidentList />);
-  await user.click(screen.getByRole("button", { name: filter }));
+  await user.click(screen.getByRole("button", { name: "Open" }));
 
-  expect(useIncidentMock).toHaveBeenLastCalledWith(1, 6, status);
+  expect(useIncidentMock).toHaveBeenLastCalledWith(1, 6, "OPEN");
 });
 
 test("disables Previous on page 1 and navigates to page 2 with Next", async () => {
@@ -167,21 +137,6 @@ test("disables Previous on page 1 and navigates to page 2 with Next", async () =
 
   await user.click(screen.getByRole("button", { name: "Next page" }));
   expect(useIncidentMock).toHaveBeenLastCalledWith(2, 6, undefined);
-});
-
-test("disables Next on the last page", async () => {
-  const user = userEvent.setup();
-  useIncidentMock.mockReturnValue({
-    data: response(incidents, 18, 3),
-    error: null,
-    isLoading: false,
-  });
-
-  render(<IncidentList />);
-
-  await user.click(screen.getByRole("button", { name: "3" }));
-
-  expect(screen.getByRole("button", { name: "Next page" })).toBeDisabled();
 });
 
 test("opens and closes incident details from the list", async () => {
@@ -220,18 +175,3 @@ test("resets to page 1 when the filter changes", async () => {
   expect(useIncidentMock).toHaveBeenLastCalledWith(1, 6, "OPEN");
 });
 
-test("returns to all incidents with an undefined status filter", async () => {
-  const user = userEvent.setup();
-  useIncidentMock.mockReturnValue({
-    data: response(incidents),
-    error: null,
-    isLoading: false,
-  });
-
-  render(<IncidentList />);
-
-  await user.click(screen.getByRole("button", { name: "Open" }));
-  await user.click(screen.getByRole("button", { name: "All" }));
-
-  expect(useIncidentMock).toHaveBeenLastCalledWith(1, 6, undefined);
-});

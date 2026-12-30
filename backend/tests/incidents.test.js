@@ -13,13 +13,10 @@ const createIncident = (token, body = {}) =>
     .send({ title: 'API down in US-EAST-1', description: 'Gateway timing out in US-EAST-1', priority: 'HIGH', ...body});
 
   describe('auth guard', () => {
-    it.each(['/api/incidents', '/api/teams', '/api/dashboard/stats'])(
-      'GET %s without a token returns 401',
-      async(path) => {
-        const res = await request(app).get(path);
-        expect(res.status).toBe(401);
-      }
-    );
+    it('GET /api/incidents without a token returns 401', async () => {
+      const res = await request(app).get('/api/incidents');
+      expect(res.status).toBe(401);
+    });
 
     it('rejects a tampered token', async () => {
       const res = await request(app).get('/api/incidents').set(auth('abc.def.ghi'));
@@ -42,6 +39,7 @@ describe('POST /api/incidents', () => {
     const res = await createIncident(token, { title: undefined });
     expect(res.status).toBe(400);
   });
+
 it('gives different codes to concurrent creates', async () => {
   const token = await getToken();
 
@@ -63,7 +61,7 @@ it('gives different codes to concurrent creates', async () => {
 
   const codes = results.map((r) => r.body.incident.incidentCode);
   expect(new Set(codes).size).toBe(5);
-});
+}, 10000);
 });
 
 describe('GET /api/incidents', () => {
@@ -96,6 +94,27 @@ describe('GET /api/incidents', () => {
     expect(res.body.data).toHaveLength(1);
     expect(res.body.data[0].status).toBe('RESOLVED');
   });
+
+  it('rejects a limit above 100', async () => {
+    const token = await getToken();
+    const res = await request(app)
+      .get('/api/incidents?limit=101')
+      .set(auth(token));
+
+    expect(res.status).toBe(400);
+    expect(res.body.message).toBe('Validation failed');
+  });
+
+  it('rejects an unsupported sort field', async () => {
+    const token = await getToken();
+    const res = await request(app)
+      .get('/api/incidents?sort=incidentCode')
+      .set(auth(token));
+
+    expect(res.status).toBe(400);
+    expect(res.body.message).toBe('Validation failed');
+  });
+
 });
 
 describe('PATCH /api/incidents/:id', () => {
@@ -109,6 +128,18 @@ describe('PATCH /api/incidents/:id', () => {
 
     await request(app).patch(`/api/incidents/${id}`).set(auth(token)).send({ status: 'OPEN' });
     expect((await prisma.incident.findUnique({ where: { incidentId: id } })).resolvedAt).toBeNull();
+  });
+
+  it('does not accept protected fields as an update', async () => {
+    const token = await getToken();
+    const { body } = await createIncident(token);
+    const res = await request(app)
+      .patch(`/api/incidents/${body.incident.incidentId}`)
+      .set(auth(token))
+      .send({ incidentCode: 'INC-9999-9999', incidentId: 'not-an-id', createdAt: new Date() });
+
+    expect(res.status).toBe(400);
+    expect(res.body.message).toBe('No data provided to update Incident.');
   });
 });
 

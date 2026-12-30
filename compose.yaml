@@ -1,0 +1,43 @@
+services:
+  db:
+    container_name: opsmonitor_db
+    image: postgres:18-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?missing POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?missing POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-ops_monitor_db}
+    ports:
+    - "5432:5432"
+    volumes: 
+      - postgres_data:/var/lib/postgresql/data/
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  backend:
+    container_name: opsmonitor_backend
+    env_file:
+      - ./backend/.env
+    build: 
+      context: ./backend
+    command: npm run dev
+    ports:
+      - "3000:3000"
+      - "5555:5555"
+    volumes:
+      - ./backend:/usr/src/app
+      - /usr/src/app/node_modules
+    environment: 
+      DATABASE_URL: ${DATABASE_URL:?missing DATABASE_URL}
+      DATABASE_URL_TEST: ${DATABASE_URL_TEST:?missing DATABASE_URL_TEST}
+    depends_on:
+       db:
+         condition: service_healthy
+    
+
+volumes:
+  postgres_data:  

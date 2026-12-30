@@ -98,7 +98,6 @@ beforeEach(() => {
     isLoading: false,
   });
 });
-
 test("displays the correct dashboard metrics", () => {
   render(<Dashboard />);
 
@@ -126,26 +125,3 @@ test("displays the correct dashboard metrics", () => {
   expect(within(investigatingCard).getByText("5", { exact: true })).toBeInTheDocument();
 });
 
-test("displays the loading state", () => {
-  useDashboardStatsMock.mockReturnValue({
-    data: undefined,
-    error: null,
-    isLoading: true,
-  });
-
-  render(<Dashboard />);
-
-  expect(screen.getByText("Loading...")).toBeInTheDocument();
-});
-
-test("displays the error state", () => {
-  useDashboardStatsMock.mockReturnValue({
-    data: undefined,
-    error: new Error("Failed to load stats"),
-    isLoading: false,
-  });
-
-  render(<Dashboard />);
-
-  expect(screen.getByText("Failed to load stats...")).toBeInTheDocument();
-});

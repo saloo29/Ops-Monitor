@@ -1,5 +1,10 @@
 import prisma from "../lib/prisma.js"
-import { IncidentSchema, PatchIncidentSchema } from "../validations/incidentSchema.js";
+import {
+  IncidentIdSchema,
+  IncidentListQuerySchema,
+  IncidentSchema,
+  PatchIncidentSchema,
+} from "../validations/incidentSchema.js";
 import { PRIORITY, STATUS } from "../utils/enums.js";
 import { Prisma } from "@prisma/client";
 import { generateIncidentCode } from "../utils/generateIncidentCode.js";
@@ -53,19 +58,15 @@ export const createIncident = async (req, res) => {
         continue;
       }
 
-
-    return res.status(500).json({message: "Failed to create incident" });
+      console.error("Create incident failed:", err);
+      return res.status(500).json({ message: "Internal server error" });
     }} 
 }
 
 export const getIncidents = async (req, res) => {
   try{
-    const page =  parseInt(req.query.page) || 1;
-    const limit = parseInt(req.query.limit) || 10;
-    const sort = req.query.sort ||  "createdAt";
-    const search = req.query.search || "";
+    const { page, limit, sort, status, search = "" } = IncidentListQuerySchema.parse(req.query);
     const skip = (page - 1) * limit;
-    const { status } = req.query;
 
     const filters = {
       ...(status && { status }),
@@ -116,6 +117,14 @@ export const getIncidents = async (req, res) => {
       }
      });
   } catch(err) {
+    if (err instanceof z.ZodError) {
+      return res.status(400).json({
+        message: "Validation failed",
+        error: err.issues.map((issue) => issue.message),
+      });
+    }
+
+    console.error("Get incidents failed:", err);
     return res.status(500).json({
       message: "Internal server error",
     });
@@ -124,7 +133,7 @@ export const getIncidents = async (req, res) => {
 
 export const getIncidentById = async (req, res) => {
   try{
-    const incidentId = req.params.id;
+    const incidentId = IncidentIdSchema.parse(req.params.id);
 
     const incident = await prisma.incident.findUnique({
       where: {
@@ -142,6 +151,14 @@ export const getIncidentById = async (req, res) => {
       incident
     })
   } catch(err) {
+    if (err instanceof z.ZodError) {
+      return res.status(400).json({
+        message: "Validation failed",
+        error: err.issues.map((issue) => issue.message),
+      });
+    }
+
+    console.error("Get incident failed:", err);
     return res.status(500).json({
       message: "Internal server error",
     })
@@ -151,7 +168,7 @@ export const getIncidentById = async (req, res) => {
 
 export const patchIncident = async (req, res) =>{
   try{
-    const {id} = req.params;
+    const id = IncidentIdSchema.parse(req.params.id);
     const {status, priority, assigneeId, description} = PatchIncidentSchema.parse(req.body);
     const data = {};
 
@@ -187,6 +204,18 @@ export const patchIncident = async (req, res) =>{
       updatedIncident
     });
   } catch(err) {
+    if (err instanceof z.ZodError) {
+      return res.status(400).json({
+        message: "Validation failed",
+        error: err.issues.map((issue) => issue.message),
+      });
+    }
+
+    if (err?.code === "P2025") {
+      return res.status(404).json({ message: "Incident not found." });
+    }
+
+    console.error("Patch incident failed:", err);
     return res.status(500).json({
       message: "Internal server error",
     });

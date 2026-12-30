@@ -1,12 +1,9 @@
 import "dotenv/config";
 import app from './app.js';
+import { getConfig } from './config.js';
 
-const jwtSecret = process.env.JWT_SECRET;
+const config = getConfig();
 
-if (!jwtSecret || jwtSecret.length < 32) {
-  throw new Error("JWT_SECRET missing or too short");
-}
-
-app.listen(3000, () => {
-  console.log('Server running on port 3000');
+app.listen(config.port, '0.0.0.0', () => {
+  console.log(`Server running on port ${config.port}`);
 });

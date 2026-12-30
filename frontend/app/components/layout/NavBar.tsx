@@ -12,7 +12,7 @@ const links = [
 ]
 
 const NavBar = () => {
-  const [username] = useState<string | null>(() => {
+  const [username, setUsername] = useState<string | null>(() => {
     if (typeof window !== "undefined") {
       return localStorage.getItem("username");
     }
@@ -28,6 +28,7 @@ const NavBar = () => {
   const logout = () => {
     localStorage.removeItem('accessToken');
     localStorage.removeItem('username');
+    setUsername(null);
     router.replace('/login');
   };
 

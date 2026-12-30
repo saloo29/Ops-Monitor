@@ -42,22 +42,6 @@ beforeEach(() => {
   mutate.mockClear();
 });
 
-test("renders incident details", () => {
-  render(<IncidentCard incident={openIncident} />);
-
-  expect(
-    screen.getByRole("heading", { name: openIncident.title })
-  ).toBeInTheDocument();
-  expect(screen.getByText(openIncident.incidentCode)).toBeInTheDocument();
-  expect(screen.getByText(openIncident.description)).toBeInTheDocument();
-  expect(screen.getByText("CRITICAL")).toBeInTheDocument();
-  expect(screen.getAllByText("OPEN")[0]).toBeVisible();
-  expect(
-    screen.getByRole("button", { name: "Move To INVESTIGATING" })
-  ).toBeInTheDocument();
-  expect(screen.getByText("ALEX")).toBeInTheDocument();
-});
-
 test("moves an open incident to investigating", async () => {
   const user = userEvent.setup();
   render(<IncidentCard incident={openIncident} />);

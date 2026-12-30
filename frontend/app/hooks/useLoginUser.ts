@@ -10,7 +10,11 @@ export const useLoginUser = () => {
     onSuccess: (res) => {
       localStorage.setItem('accessToken', res.accessToken);
       localStorage.setItem('username', res.data.username)
-      router.replace('/');
+      const returnTo = new URLSearchParams(window.location.search).get('returnTo');
+      const destination = returnTo && returnTo.startsWith('/') && !returnTo.startsWith('//')
+        ? returnTo
+        : '/dashboard';
+      router.replace(destination);
     }
   });
 };

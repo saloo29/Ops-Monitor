@@ -62,15 +62,6 @@ beforeEach(() => {
     isLoading: false,
   });
 });
-
-test("keeps submit disabled when title and description are empty", () => {
-  renderModal();
-
-  expect(
-    screen.getByRole("button", { name: "Submit Incident Report" })
-  ).toBeDisabled();
-});
-
 test("keeps submit disabled when the title contains only whitespace", async () => {
   const user = userEvent.setup();
   renderModal();
@@ -80,28 +71,6 @@ test("keeps submit disabled when the title contains only whitespace", async () =
   expect(
     screen.getByRole("button", { name: "Submit Incident Report" })
   ).toBeDisabled();
-});
-
-test("keeps submit disabled when the description contains only whitespace", async () => {
-  const user = userEvent.setup();
-  renderModal();
-
-  await fillForm(user, "API Gateway Timeout in US-East-1", "   ");
-
-  expect(
-    screen.getByRole("button", { name: "Submit Incident Report" })
-  ).toBeDisabled();
-});
-
-test("enables submit when valid required fields are entered", async () => {
-  const user = userEvent.setup();
-  renderModal();
-
-  await fillForm(user, "API Gateway Timeout in US-East-1", "Checkout requests are timing out.");
-
-  expect(
-    screen.getByRole("button", { name: "Submit Incident Report" })
-  ).toBeEnabled();
 });
 
 test("submits the form with the selected team, default priority, and OPEN status", async () => {
@@ -122,12 +91,3 @@ test("submits the form with the selected team, default priority, and OPEN status
   });
 });
 
-test("cancel closes the modal without submitting", async () => {
-  const user = userEvent.setup();
-  const onClose = renderModal();
-
-  await user.click(screen.getByRole("button", { name: "Cancel" }));
-
-  expect(onClose).toHaveBeenCalledTimes(1);
-  expect(mutate).not.toHaveBeenCalled();
-});

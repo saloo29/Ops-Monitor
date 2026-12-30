@@ -10,8 +10,10 @@ if (!process.env.DATABASE_URL?.includes('ops_monitor_test')) {
 }
 
 const { default: prisma } = await import('../src/lib/prisma.js');
+const { resetRateLimitersForTests } = await import('../src/app.js');
 
 beforeEach(async () => {
+  await resetRateLimitersForTests();
   await prisma.incidentEvent.deleteMany();
   await prisma.incident.deleteMany();
   await prisma.user.deleteMany();

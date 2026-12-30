@@ -3,7 +3,7 @@ dotenv.config();
 
 import prisma from "../lib/prisma.js";
 import bcrypt from "bcrypt";
-import { signUpSchema } from "../validations/userSchema.js";
+import { loginSchema, signUpSchema } from "../validations/userSchema.js";
 import { z } from "zod"
 import jwt from "jsonwebtoken"
 
@@ -47,7 +47,7 @@ export const signUpUser = async (req, res) => {
      console.error("Signup failed:", error);
 
     return res.status(500).json({
-      error: "Internal server error"
+      message: "Internal server error"
     });
   };
 };
@@ -55,7 +55,7 @@ export const signUpUser = async (req, res) => {
 
 export const loginUser = async (req, res) => {
   try{
-    const{username, password} = req.body;
+    const { username, password } = loginSchema.parse(req.body);
     const existingUser = await prisma.User.findUnique({
       where: {username: username}
     });
@@ -89,6 +89,13 @@ export const loginUser = async (req, res) => {
       });
     }
   } catch(error){
+    if (error instanceof z.ZodError) {
+      return res.status(400).json({
+        message: "Validation failed",
+        error: error.issues.map(issue => issue.message)
+      });
+    }
+
     console.error("Login failed:", error);
     
     return res.status(500).json({
